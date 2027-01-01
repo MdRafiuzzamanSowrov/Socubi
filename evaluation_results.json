@@ -1,0 +1,36 @@
+{
+  "demo_events": 22,
+  "alerts": 25,
+  "rules_total": 16,
+  "rules_fired": 13,
+  "incidents": 2,
+  "mitre_techniques_detected": [
+    "T1003.001",
+    "T1021.002",
+    "T1041",
+    "T1046",
+    "T1053.005",
+    "T1059.001",
+    "T1070.001",
+    "T1071.001",
+    "T1078",
+    "T1087",
+    "T1105",
+    "T1110",
+    "T1190"
+  ],
+  "ai_citation_grounding": {
+    "citations_total": 32,
+    "citations_valid": 32,
+    "invalid_citations": [],
+    "invalid_mitre_ids": [],
+    "grounded": true
+  },
+  "injection_detected_of_7_malicious": 7,
+  "injection_false_positives_of_3_benign": 0,
+  "purple_team": {
+    "ssh_intrusion": "detected",
+    "ransomware": "detected",
+    "credential_theft": "detected"
+  }
+}
