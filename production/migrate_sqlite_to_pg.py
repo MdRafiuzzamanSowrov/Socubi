@@ -1,4 +1,4 @@
-"""Copy existing SQLite PROHORI data into PostgreSQL (DATABASE_URL).
+"""Copy existing SQLite SOCUBI data into PostgreSQL (DATABASE_URL).
 
 Usage: DATABASE_URL=postgresql+psycopg://... python -m production.migrate_sqlite_to_pg [sqlite_path]
 Idempotent: existing event ids are skipped, alerts/incidents merged.
@@ -21,7 +21,7 @@ def main() -> None:
     database_url = os.environ.get("DATABASE_URL")
     if not database_url:
         raise SystemExit("set DATABASE_URL first")
-    sqlite_path = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "data" / "prohori.db")
+    sqlite_path = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "data" / "socubi.db")
     repo = SqlRepository(database_url)
     db = sqlite3.connect(sqlite_path)
     db.row_factory = sqlite3.Row

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROHORI AI — AI-Powered SOC Command Center</title>
-<meta name="description" content="PROHORI AI: evidence-grounded AI Security Operations Center">
+<title>SOCUBI — AI-Powered SOC Command Center</title>
+<meta name="description" content="SOCUBI: evidence-grounded AI Security Operations Center">
 <style>
 :root{
   --bg:#060b14; --bg2:#0a1220; --panel:#0d1728; --panel2:#101e33; --panel3:#13243d;
@@ -306,7 +306,7 @@ footer .mono{color:var(--muted)}
           <path d="M8.2 12.2h2l1.1-2.6 1.6 4.4 1.1-1.8h1.8" stroke="#a78bfa"/>
         </svg>
       </div>
-      <div><h1>PROHORI <span>AI</span></h1><p>AI SOC Platform</p></div>
+      <div><h1>SOCUBI <span>AI</span></h1><p>AI SOC Platform</p></div>
     </div>
 
     <nav class="nav" id="nav" aria-label="SOC sections">
@@ -501,7 +501,7 @@ footer .mono{color:var(--muted)}
       <div class="result" id="engine-result" aria-live="polite"></div>
     </section>
 
-    <footer>PROHORI AI · local-first AI SOC · API base <span class="mono" id="api-base"></span> · human-in-the-loop by design</footer>
+    <footer>SOCUBI · local-first AI SOC · API base <span class="mono" id="api-base"></span> · human-in-the-loop by design</footer>
   </main>
 </div>
 
@@ -510,7 +510,7 @@ footer .mono{color:var(--muted)}
 <script>
 "use strict";
 /* ================================================================
-   PROHORI AI frontend — defensive about API shapes throughout:
+   SOCUBI frontend — defensive about API shapes throughout:
    every payload may be an array, {items:[...]}, {data:...},
    {alerts:[...]} etc., and field names vary by alias.
    ================================================================ */
@@ -1279,7 +1279,7 @@ async function loadEngine(){
   const rows=Object.entries(tables).map(([k,val])=>`<tr><td>${esc(k)}</td><td class="mono">${esc(fmt(val))}</td></tr>`).join("");
   el.innerHTML=`<div class="grid cols-2">
     <div><h4>SQLite database (WAL)</h4>
-      <p class="muted">${esc(d.engine||"sqlite")} · ${esc(d.path||"data/prohori.db")} · ${esc(fmt(d.size_bytes))} bytes</p>
+      <p class="muted">${esc(d.engine||"sqlite")} · ${esc(d.path||"data/socubi.db")} · ${esc(fmt(d.size_bytes))} bytes</p>
       ${rows?`<table>${rows}</table>`:"<p class='muted'>Seed demo data, then refresh — row counts appear here.</p>"}</div>
     <div><h4>Local AI + measured detection</h4>
       <p class="muted">Ollama: <b>${a.ollama_reachable?"connected":"not running (deterministic evidence engine active)"}</b>${a.configured_model?" · model "+esc(a.configured_model):""}</p>
@@ -1368,7 +1368,7 @@ async function refresh(announce=true){
   else if (okCount > 0) setApiStatus(null, `API partial · ${okCount}/${jobs.length} endpoints`);
   else setApiStatus(false, "API unreachable");
   if (announce && okCount===0)
-    toast("Cannot reach the API","Start the PROHORI AI backend, then refresh. Endpoints are same-origin under /api.","err");
+    toast("Cannot reach the API","Start the SOCUBI backend, then refresh. Endpoints are same-origin under /api.","err");
   else if (announce && state.loaded)
     toast("Refreshed", `${state.alerts.length} alerts · ${state.incidents.length} incidents · ${state.graph.nodes.length} entities.`, "ok");
   return okCount;

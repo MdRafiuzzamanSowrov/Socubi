@@ -28,7 +28,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>PROHORI AI</h1>
+        <h1>SOCUBI</h1>
         <p>Threat command center — production stack (React + FastAPI)</p>
       </header>
       {error && <p className="error">API unreachable: {error}</p>}

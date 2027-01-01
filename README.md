@@ -1,14 +1,14 @@
-# PROHORI AI — Advanced AI-Powered SOC Platform
+# SOCUBI — Advanced AI-Powered SOC Platform
 
-> **Prohori** (প্রহরী) means *sentinel / guard* in Bangla. PROHORI AI is a local-first, evidence-grounded Security Operations Center (SOC) platform that combines telemetry ingestion, detection engineering, entity-graph investigation, UEBA, and a guarded AI analyst — with human oversight at every step.
+> **Socubi** (SOCUBI) means *sentinel / guard* in Bangla. SOCUBI is a local-first, evidence-grounded Security Operations Center (SOC) platform that combines telemetry ingestion, detection engineering, entity-graph investigation, UEBA, and a guarded AI analyst — with human oversight at every step.
 
-PROHORI AI is built around one principle: **an AI in a SOC must prove what it says, and must never act without a human.** Every AI claim is tied to raw event IDs, every response action is dry-run first and approval-gated, and every decision is written to a hash-chained audit ledger.
+SOCUBI is built around one principle: **an AI in a SOC must prove what it says, and must never act without a human.** Every AI claim is tied to raw event IDs, every response action is dry-run first and approval-gated, and every decision is written to a hash-chained audit ledger.
 
 ---
 
-## Why PROHORI AI is different
+## Why SOCUBI is different
 
-Most portfolio SOC projects stop at "dashboard + alerts + chatbot." PROHORI AI goes further in five specific ways:
+Most portfolio SOC projects stop at "dashboard + alerts + chatbot." SOCUBI goes further in five specific ways:
 
 1. **Entity graph attack story** — alerts are not a flat list. Users, hosts, IPs, processes, and files become graph nodes, so an analyst sees the whole attack chain (initial access → lateral movement → exfiltration) as one connected story.
 2. **Detection-as-code with purple-team validation** — rules are versioned, testable code, and built-in attack scenarios measure which MITRE ATT&CK techniques are actually detected vs. missed.
@@ -51,13 +51,13 @@ Requirements: **Python 3.11+**. Nothing else — no pip packages, no Docker, no 
 
 ```bash
 # 1. Go to the project folder
-cd prohori-ai
+cd socubi-ai
 
 # 2. (Optional) run the test suite
 python3 -m unittest discover -s tests -v
 
 # 3. Start the server
-python3 -m backend.prohori.server --port 8000
+python3 -m backend.socubi.server --port 8000
 
 # 4. Open the dashboard
 #    http://127.0.0.1:8000
@@ -71,7 +71,7 @@ The AI analyst works without a model (deterministic, evidence-only mode). For na
 ollama pull qwen2.5:3b   # or qwen2.5:1.5b on low-RAM machines
 ```
 
-PROHORI AI talks to Ollama on localhost only. No cloud API key is required, and no telemetry is sent anywhere.
+SOCUBI talks to Ollama on localhost only. No cloud API key is required, and no telemetry is sent anywhere.
 
 ### Optional: threat-intelligence enrichment
 
@@ -80,7 +80,7 @@ VirusTotal / AbuseIPDB / AlienVault OTX enrichment is optional and off unless yo
 ## Project structure
 
 ```
-prohori-ai/
+socubi-ai/
 ├── backend/        # Python stdlib-only backend (ingestion, detection, UEBA,
 │                   # entity graph, risk scoring, AI analyst, RAG, SOAR, auth)
 ├── frontend/       # Vanilla JS dashboard (no build step)
@@ -95,7 +95,7 @@ prohori-ai/
 
 ## How it compares
 
-| Capability | Typical SOC portfolio project | PROHORI AI v1 |
+| Capability | Typical SOC portfolio project | SOCUBI v1 |
 |---|---|---|
 | Telemetry sources | 1 log type, often static sample data | Wazuh, Suricata, Sysmon, auth.log, honeypot — normalized + deduplicated |
 | Detection | Hard-coded if/else checks | Detection-as-code rules, MITRE ATT&CK mapped, testable |
@@ -106,7 +106,7 @@ prohori-ai/
 | Response | None, or unsafe one-click actions | Guarded SOAR: dry-run, blast-radius, approval, rollback |
 | Detection validation | "Trust me, it works" | Purple-team scenarios with ATT&CK coverage measurement |
 | Auditability | Plain logs (editable) | Hash-chained, tamper-evident audit/evidence ledger |
-| Setup friction | Docker + many dependencies | `python3 -m backend.prohori.server` — stdlib only |
+| Setup friction | Docker + many dependencies | `python3 -m backend.socubi.server` — stdlib only |
 
 ## Honest scope: what v1 is and is not
 

@@ -2,4 +2,4 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY . .
 EXPOSE 8000
-CMD ["python3","-m","backend.prohori.server","--host","0.0.0.0","--port","8000"]
+CMD ["python3","-m","backend.socubi.server","--host","0.0.0.0","--port","8000"]

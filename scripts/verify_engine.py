@@ -15,18 +15,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.prohori.advanced import ai_status, investigate, review_report
-from backend.prohori.core import Store, correlate, detect
-from backend.prohori.dataset import evaluate_detection
-from backend.prohori.demo import demo_events
-from backend.prohori.rag import hybrid_search
+from backend.socubi.advanced import ai_status, investigate, review_report
+from backend.socubi.core import Store, correlate, detect
+from backend.socubi.dataset import evaluate_detection
+from backend.socubi.demo import demo_events
+from backend.socubi.rag import hybrid_search
 
 
 def main() -> int:
-    print("=== PROHORI AI engine proof ===")
+    print("=== SOCUBI engine proof ===")
 
     # 1. Real database: use the on-disk DB if present, else seed in memory.
-    db_path = ROOT / "data" / "prohori.db"
+    db_path = ROOT / "data" / "socubi.db"
     if db_path.exists():
         store = Store(db_path)
         print(f"[database] existing {db_path}")
@@ -38,7 +38,7 @@ def main() -> int:
         store.save_alerts(alerts)
         store.save_incidents(correlate(alerts))
         store.audit("verify", "seed_demo", f"{len(events)} demo events")
-        print("[database] no data/prohori.db yet — seeded in-memory demo instead")
+        print("[database] no data/socubi.db yet — seeded in-memory demo instead")
     stats = store.stats()
     print(json.dumps(stats, indent=2))
 

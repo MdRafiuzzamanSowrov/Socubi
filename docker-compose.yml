@@ -1,7 +1,7 @@
 services:
-  prohori:
+  socubi:
     build: .
     ports: ["8000:8000"]
     environment:
-      - PROHORI_USE_OLLAMA=0
+      - SOCUBI_USE_OLLAMA=0
     volumes: ["./data:/app/data"]

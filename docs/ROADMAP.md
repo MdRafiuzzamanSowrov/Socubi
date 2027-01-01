@@ -1,4 +1,4 @@
-# PROHORI AI — Roadmap
+# SOCUBI — Roadmap
 
 This roadmap is deliberately honest: v1 is a complete, runnable pipeline with clearly stated limits, and every later phase has acceptance criteria so "done" means something verifiable.
 
@@ -32,7 +32,7 @@ This roadmap is deliberately honest: v1 is a complete, runnable pipeline with cl
 
 **Acceptance criteria**
 
-- `python3 -m backend.prohori.server --port 8000` starts with no pip installs on Python 3.11+.
+- `python3 -m backend.socubi.server --port 8000` starts with no pip installs on Python 3.11+.
 - `python3 -m unittest discover -s tests -v` passes.
 - A seeded attack scenario produces alerts, an incident, a graph story, a cited AI summary, and a ledger trail — without any API key or external service.
 

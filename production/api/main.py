@@ -1,6 +1,6 @@
-"""PROHORI AI production API (FastAPI).
+"""SOCUBI production API (FastAPI).
 
-Wraps the proven detection core in backend.prohori unchanged: the same
+Wraps the proven detection core in backend.socubi unchanged: the same
 detect()/correlate()/mitre_coverage()/hybrid_search()/auto_response_plan()
 that are live-verified on vici. This layer only changes transport
 (FastAPI/uvicorn) and, via models.py, the storage target (PostgreSQL).
@@ -23,14 +23,14 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.prohori.advanced2 import auto_response_plan  # noqa: E402
-from backend.prohori.core import (  # noqa: E402
+from backend.socubi.advanced2 import auto_response_plan  # noqa: E402
+from backend.socubi.core import (  # noqa: E402
     Store, correlate, detect, mitre_coverage, ueba)
-from backend.prohori.integrations import wazuh_fetch_alerts  # noqa: E402
-from backend.prohori.rag import hybrid_search  # noqa: E402
+from backend.socubi.integrations import wazuh_fetch_alerts  # noqa: E402
+from backend.socubi.rag import hybrid_search  # noqa: E402
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
-VECTOR_STORE = Store(os.environ.get("PROHORI_DB", str(ROOT / "data" / "prohori.db")))
+VECTOR_STORE = Store(os.environ.get("SOCUBI_DB", str(ROOT / "data" / "socubi.db")))
 if DATABASE_URL:
     from .auth_pg import SqlAuth
     from .repository import SqlRepository
@@ -38,13 +38,13 @@ if DATABASE_URL:
     AUTH = SqlAuth(STORE.Session, audit=STORE.audit)
     STORAGE = "sqlalchemy (DATABASE_URL)"
 else:
-    from backend.prohori.auth import Auth
+    from backend.socubi.auth import Auth
     STORE = VECTOR_STORE
     AUTH = Auth(STORE)
     STORAGE = "sqlite-core (set DATABASE_URL for PostgreSQL)"
 LOCK = threading.RLock()
 
-app = FastAPI(title="PROHORI AI", version="4.3.0-prod-scaffold")
+app = FastAPI(title="SOCUBI", version="4.3.0-prod-scaffold")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(","),
@@ -73,7 +73,7 @@ class SyncRequest(BaseModel):
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "service": "prohori-ai", "version": "4.3.0",
+    return {"status": "ok", "service": "socubi-ai", "version": "4.3.0",
             "stack": "fastapi", "storage": STORAGE}
 
 
@@ -153,7 +153,7 @@ def current_user(authorization: str = Header(default="")) -> dict:
 
 def require_permission(permission: str):
     def dep(user: dict = Depends(current_user)) -> dict:
-        from backend.prohori.advanced import can
+        from backend.socubi.advanced import can
         if not can(user["role"], permission):
             raise HTTPException(status_code=403, detail=f"requires {permission} permission")
         return user

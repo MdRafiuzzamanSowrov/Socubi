@@ -1,8 +1,8 @@
-# PROHORI AI — Production Stack (scaffold)
+# SOCUBI — Production Stack (scaffold)
 
 Migration scaffold: **FastAPI + PostgreSQL (SQLAlchemy) + React/TypeScript/Vite**
-wrapping the proven detection core in `../backend/prohori` unchanged.
-The live-verified stdlib server (`backend/prohori/server.py`) and vanilla
+wrapping the proven detection core in `../backend/socubi` unchanged.
+The live-verified stdlib server (`backend/socubi/server.py`) and vanilla
 dashboard (`frontend/index.html`) are untouched and remain the fallback.
 
 ## Layout
@@ -51,14 +51,14 @@ npm run build      # type-check + production build
   (graph, AI analyst, SOAR, purple team) are not migrated yet.
 
 ## Update: PostgreSQL swap + auth (verified with sqlite DATABASE_URL)
-- Set `DATABASE_URL` (e.g. `postgresql+psycopg://user:pass@host:5432/prohori`)
+- Set `DATABASE_URL` (e.g. `postgresql+psycopg://user:pass@host:5432/socubi`)
   and FastAPI reads/writes events/alerts/incidents/audit through SQLAlchemy
   (`api/repository.py`); without it, falls back to the proven SQLite core.
   RAG vectors still use the SQLite store.
 - Auth: `POST /api/auth/register`, `POST /api/auth/login`,
   `GET /api/auth/me`, role dependency `require_permission(...)`
   (example: `GET /api/admin/ping`). PBKDF2 hashing + hashed session tokens
-  + lockout, reusing `backend.prohori.advanced/auth` logic.
+  + lockout, reusing `backend.socubi.advanced/auth` logic.
 - Migrate existing data:
   `DATABASE_URL=... python -m production.migrate_sqlite_to_pg [sqlite_path]`
 - Verified via TestClient with a temp sqlite `DATABASE_URL`: all endpoints

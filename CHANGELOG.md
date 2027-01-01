@@ -12,7 +12,7 @@
 ## v4.0.3
 - Fix: Wazuh alerts are now read from the Wazuh indexer (`wazuh-alerts-*`, port 9200) via `WAZUH_INDEXER_URL/USER/PASSWORD`; the manager API (55000) does not serve alerts, so the old connector could never return live alerts
 - Manager-only setups now fail honestly, naming the missing indexer settings, instead of returning zero alerts
-- Synced events keep Wazuh rule id, level and MITRE ids beside PROHORI's own detection
+- Synced events keep Wazuh rule id, level and MITRE ids beside SOCUBI's own detection
 ## v3.0.0
 - Wazuh manager API connector (env-configured, honest when unconfigured)
 - Optional VirusTotal / AbuseIPDB / AlienVault OTX threat-intel lookups

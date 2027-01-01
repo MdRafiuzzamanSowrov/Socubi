@@ -1,5 +1,5 @@
 """Import a real attack dataset (OTRF Security-Datasets JSON / EVTX-export JSON)
-and evaluate PROHORI detection on it.
+and evaluate SOCUBI detection on it.
 
 Usage:
   python scripts/import_real_dataset.py path/to/dataset.json [--label attack]
@@ -8,7 +8,7 @@ Accepts JSON array or NDJSON (winlogbeat-style records).
 import argparse, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from backend.prohori.core import detect, normalize
+from backend.socubi.core import detect, normalize
 
 
 def load(path):

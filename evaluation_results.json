@@ -1,8 +1,8 @@
 {
   "demo_events": 22,
-  "alerts": 25,
-  "rules_total": 16,
-  "rules_fired": 13,
+  "alerts": 27,
+  "rules_total": 24,
+  "rules_fired": 15,
   "incidents": 2,
   "mitre_techniques_detected": [
     "T1003.001",
@@ -17,7 +17,8 @@
     "T1087",
     "T1105",
     "T1110",
-    "T1190"
+    "T1190",
+    "T1562.001"
   ],
   "ai_citation_grounding": {
     "citations_total": 32,

@@ -2,13 +2,13 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: prohori
-      POSTGRES_USER: prohori
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prohori-dev-only}
+      POSTGRES_DB: socubi
+      POSTGRES_USER: socubi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-socubi-dev-only}
     volumes:
-      - prohori-pg:/var/lib/postgresql/data
+      - socubi-pg:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U prohori"]
+      test: ["CMD-SHELL", "pg_isready -U socubi"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -18,7 +18,7 @@ services:
       context: ..
       dockerfile: production/Dockerfile.api
     environment:
-      DATABASE_URL: postgresql+psycopg://prohori:${POSTGRES_PASSWORD:-prohori-dev-only}@postgres:5432/prohori
+      DATABASE_URL: postgresql+psycopg://socubi:${POSTGRES_PASSWORD:-socubi-dev-only}@postgres:5432/socubi
       WAZUH_INDEXER_URL: ${WAZUH_INDEXER_URL:-}
       WAZUH_INDEXER_USER: ${WAZUH_INDEXER_USER:-}
       WAZUH_INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD:-}
@@ -33,4 +33,4 @@ services:
       - "host.docker.internal:host-gateway"
 
 volumes:
-  prohori-pg:
+  socubi-pg:

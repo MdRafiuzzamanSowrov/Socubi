@@ -1,5 +1,5 @@
 """Auth/RBAC for production API. Reuses proven hash/role logic from
-backend.prohori.advanced; storage is SQLAlchemy when DATABASE_URL is set,
+backend.socubi.advanced; storage is SQLAlchemy when DATABASE_URL is set,
 otherwise the proven SQLite Auth class on the core Store."""
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import time
 
 from sqlalchemy import func, select
 
-from backend.prohori.advanced import ROLES, can, hash_password, verify_password
-from backend.prohori.auth import LOCKOUT_SECONDS, MAX_FAILURES, SESSION_TTL
+from backend.socubi.advanced import ROLES, can, hash_password, verify_password
+from backend.socubi.auth import LOCKOUT_SECONDS, MAX_FAILURES, SESSION_TTL
 
 from .models import LoginAttempt, Session, User
 

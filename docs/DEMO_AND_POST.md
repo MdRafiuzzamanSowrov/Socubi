@@ -1,4 +1,4 @@
-# PROHORI AI — Demo Script + LinkedIn Post Draft
+# SOCUBI — Demo Script + LinkedIn Post Draft
 
 ## Aaj raate 10 minute e run koro
 1. Zip unzip koro
@@ -11,7 +11,7 @@
 Error hole puro error lekha ta copy kore pathao, step number shoho.
 
 ## 2-minute demo video script (Banglish e bollei hobe)
-- **0:00** "Eta PROHORI AI — local-first, evidence-grounded AI SOC platform. Prohori mane guard."
+- **0:00** "Eta SOCUBI — local-first, evidence-grounded AI SOC platform. Socubi mane guard."
 - **0:20** Seed demo data click → Overview: "22 ta demo event theke 25 ta alert, 2 ta incident, 16 ta rule er moddhe 13 ta fire koreche."
 - **0:50** Entity Graph: "Sudhu alert list na — IP theke host, user, C2 porjonto puro attack story graph e dekha jay."
 - **1:20** AI Investigate: "AI prottek claim er pashe raw event ID citation dey. Evaluation e 32/32 citation valid chilo, ar log er bhitore prompt injection thakle setao dhore."
@@ -20,9 +20,9 @@ Error hole puro error lekha ta copy kore pathao, step number shoho.
 
 ## LinkedIn post draft (screenshot/GitHub link bosiye post koro)
 
-Introducing PROHORI AI — a local-first, evidence-grounded AI SOC platform I built from the ground up. 🛡️
+Introducing SOCUBI — a local-first, evidence-grounded AI SOC platform I built from the ground up. 🛡️
 
-Prohori (প্রহরী) means "guard" — and the goal was simple: help analysts investigate faster without hallucinating evidence, leaking telemetry, or taking unsafe autonomous actions.
+Socubi (SOCUBI) means "guard" — and the goal was simple: help analysts investigate faster without hallucinating evidence, leaking telemetry, or taking unsafe autonomous actions.
 
 What makes it different:
 • Entity-graph attack story — IP → host → user → C2 chain, not just an alert list

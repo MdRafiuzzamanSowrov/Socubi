@@ -1,6 +1,6 @@
-# PROHORI AI — Architecture
+# SOCUBI — Architecture
 
-This document describes how PROHORI AI v1 is built, how data flows through it, where the security boundaries are, and how the design scales beyond v1.
+This document describes how SOCUBI v1 is built, how data flows through it, where the security boundaries are, and how the design scales beyond v1.
 
 **Design constraints for v1**
 
@@ -24,7 +24,7 @@ flowchart LR
         H[Honeypot]
     end
 
-    subgraph Core["PROHORI AI backend (Python stdlib)"]
+    subgraph Core["SOCUBI backend (Python stdlib)"]
         ING[Ingestion & normalization]
         DET[Detection-as-code rules]
         UEBA[UEBA baselines]

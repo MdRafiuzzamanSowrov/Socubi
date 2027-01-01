@@ -1,4 +1,4 @@
-# PROHORI AI — Tomar Kajer List (User Tasks)
+# SOCUBI — Tomar Kajer List (User Tasks)
 
 Ei file ta tomar jonno. Project er code ami baniye dicchi, kintu kichu kaj shudhu tumi-i korte parba — tomar PC te run kora, GitHub account, screenshot, video, post. Niche step by step sajano ache. Jeta hoye jabe, checkbox e tick diye dio: `- [x]`
 
@@ -34,11 +34,11 @@ python3 --version
 Windows e `python3` kaj na korle `python --version` try koro. Version number dekhale bujhba install thik ache. Na dekhale screenshot pathao, ami bole dicchi ki korte hobe.
 
 ### 3. Project ta run koro
-- [ ] Project folder (`prohori-ai`) ta tomar PC te nao
+- [ ] Project folder (`socubi-ai`) ta tomar PC te nao
 - [ ] Terminal e project folder e dhuko:
 
 ```bash
-cd prohori-ai
+cd socubi-ai
 ```
 
 - [ ] Age test gula chaliye dekho shob thik ache kina:
@@ -50,7 +50,7 @@ python3 -m unittest discover -s tests -v
 - [ ] Tarpor server start koro:
 
 ```bash
-python3 -m backend.prohori.server --port 8000
+python3 -m backend.socubi.server --port 8000
 ```
 
 - [ ] Browser e ei address khulo: **http://127.0.0.1:8000**
@@ -74,7 +74,7 @@ Screenshot neyar age kheyal rakho: screen e tomar personal info (email, password
 
 ### 5. GitHub repo create koro
 - [ ] GitHub account na thakle [github.com](https://github.com) e account khulo
-- [ ] Notun repository create koro, naam dao: `prohori-ai`
+- [ ] Notun repository create koro, naam dao: `socubi-ai`
 - [ ] Repository ta **Public** rakho (portfolio er jonno)
 - [ ] README / .gitignore / license auto-create korar option gula **tick dio na** — project folder ei shob ready ache
 - [ ] Repo create hole tar link ta amake pathao
@@ -130,7 +130,7 @@ Eta shobcheye advance dhap. Tarahura nai — age EKHON er kaj gula sesh koro.
 - [ ] VM er network **Host-only ba Isolated** rakho — lab er jinish jeno tomar ashol network e na jay
 - [ ] VM er bhitore Wazuh install koro (official guide follow kore)
 - [ ] Chaile arekta Windows VM e Sysmon, ar network e Suricata boshao
-- [ ] Setup hoye gele amake bolo, PROHORI AI er sathe live connect kore dicchi
+- [ ] Setup hoye gele amake bolo, SOCUBI er sathe live connect kore dicchi
 
 **Safety rule:** Attack simulate korar tool (Atomic Red Team, Caldera) shudhu ei isolated lab VM er bhitorei chalaba. Nijer ashol PC ba onner network e kokhono na.
 
